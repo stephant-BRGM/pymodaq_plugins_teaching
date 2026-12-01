@@ -23,6 +23,7 @@ Authors
 =======
 
 * Sebastien J. Weber
+* Sylvain Stéphant
 
 Instruments
 ===========
