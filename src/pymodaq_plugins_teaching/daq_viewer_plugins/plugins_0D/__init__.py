@@ -1,6 +1,6 @@
 import importlib
 from pathlib import Path
-from pymodaq.utils.logger import set_logger
+from ... import set_logger
 logger = set_logger('viewer0D_plugins', add_to_console=False)
 
 for path in Path(__file__).parent.iterdir():
@@ -10,3 +10,4 @@ for path in Path(__file__).parent.iterdir():
     except Exception as e:
         logger.warning("{:} plugin couldn't be loaded due to some missing packages or errors: {:}".format(path.stem, str(e)))
         pass
+
