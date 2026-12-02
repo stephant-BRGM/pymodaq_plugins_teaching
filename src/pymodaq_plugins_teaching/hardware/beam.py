@@ -7,6 +7,8 @@ import numpy as np
 
 from pymodaq_utils.math_utils import gauss2D
 
+import laserbeamsize as lbs
+
 
 # gauss1D(x, x0, dx) = exp(-2 ln2 (x - x0)^2 / dx^2) = exp(-2 (x - x0)^2 / w^2) with w = dx / sqrt(ln2) the beam radius at
 # 1/e^2: the 1/e^2 diameters D = 2 w used here correspond to dx = D sqrt(ln2) / 2
@@ -32,3 +34,9 @@ def gaussian_beam_image(shape: Tuple[int, int] = (200, 300), center: Tuple[float
     if noise > 0:
         image = image + noise * np.random.rand(ny, nx)
     return image
+
+
+def beam_properties(image: np.ndarray) -> Tuple[float, float, float,float,float]:
+    x, y, d_major, d_minor, phi = lbs.beam_size(image)
+
+    return x, y, d_major, d_minor, phi
